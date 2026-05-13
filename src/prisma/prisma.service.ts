@@ -15,14 +15,17 @@ export class PrismaService
   implements OnModuleInit, OnModuleDestroy
 {
   constructor() {
-    super({ adapter });
+    super({ 
+      adapter,
+      log: ['warn', 'error'],
+    });
   }
 
-  async onModuleInit() {
-    await this.$connect();
+  onModuleInit() {
+    return this.$connect();
   }
 
-  async onModuleDestroy() {
-    await this.$disconnect();
+  onModuleDestroy() {
+    return this.$disconnect();
   }
 }
