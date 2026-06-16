@@ -1,4 +1,5 @@
 import { Body, ConflictException, Controller, HttpCode, Post } from "@nestjs/common";
+import { hash } from "bcryptjs";
 import { PrismaService } from "src/prisma/prisma.service";
 
 @Controller('/accounts')
@@ -20,11 +21,13 @@ constructor(private prisma: PrismaService) {}
       throw new ConflictException('Email already in use');
     }
 
+    const passwordHashed = await hash(password, 8);
+
     await this.prisma.user.create({
       data: {
         name,
         email,
-        password,
+        password: passwordHashed,
       }
     });
   }
