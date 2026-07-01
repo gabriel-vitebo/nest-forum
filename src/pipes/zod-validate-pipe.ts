@@ -5,7 +5,7 @@ import { fromZodError } from 'zod-validation-error';
 export class ZodValidatePipe implements PipeTransform {
   constructor(private schema: ZodType) {}
 
-  transform(value: any) {
+  transform(value: unknown) {
     try {
       return this.schema.parse(value);
     } catch (error) {
